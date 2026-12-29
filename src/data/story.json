@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "id": "mind-the-gap",
+    "title": "MindTheGap: A Jornada do Estudante Global",
+    "theme": "Tema 5 - Percurso Académico e Saúde Mental",
+    "fogThreshold": 30,
+    "socialSupportEndingThreshold": 60
+  },
+  "nodes": {
+    "NO_01": {
+      "chapter": "Cap. 1 - Chegada e Primeiras Entregas",
+      "title": "Primeiras entregas e sinais de cansaço",
+      "text": "A semana arrancou e o projeto em grupo já pede ritmo. Queres avançar sozinho ou dividir o esforço?",
+      "personaHints": {
+        "achiever": "Garante já um avanço sólido na entrega.",
+        "freeSpirit": "Protege a tua margem e abre espaço para a equipa."
+      },
+      "choices": [
+        {
+          "id": "A",
+          "label": "Maratona a Solo",
+          "microcopy": "+1.0 nota agora · -15 saúde mental · efeito diferido",
+          "nextNode": "NO_02A",
+          "effects": { "desempenhoAcademico": 1.0, "saudeMental": -15, "desgaste": 1 },
+          "deferredEffects": {
+            "nextCycleSaudeMentalDelta": -5,
+            "reason": "Noite em claro reduz a margem de recuperação no ciclo seguinte."
+          }
+        },
+        {
+          "id": "B",
+          "label": "Ritmo em Equipa",
+          "microcopy": "+0.5 nota · +5 saúde mental · +10 apoio social",
+          "nextNode": "NO_02B",
+          "effects": { "desempenhoAcademico": 0.5, "saudeMental": 5, "redeSuporteSocial": 10 }
+        }
+      ]
+    },
+    "NO_02A": {
+      "chapter": "Cap. 2 - Semana de Prazos e Grupo",
+      "title": "Sobrecarga acumulada",
+      "text": "A fadiga pesa. Se a saúde mental estiver abaixo de 30%, o alerta de Névoa Mental ativa-se com opção de desligar o desfoque.",
+      "choices": [
+        {
+          "id": "A",
+          "label": "Madrugada em Isolamento",
+          "microcopy": "-20 saúde mental · +1 desgaste",
+          "nextNode": "NO_03A",
+          "effects": { "saudeMental": -20, "desgaste": 1 }
+        },
+        {
+          "id": "B",
+          "label": "Reajuste com a Equipa",
+          "microcopy": "+0.5 nota · +10 saúde mental · +15 apoio social",
+          "nextNode": "NO_03B",
+          "effects": { "desempenhoAcademico": 0.5, "saudeMental": 10, "redeSuporteSocial": 15 }
+        }
+      ]
+    },
+    "NO_02B": {
+      "chapter": "Cap. 2 - Semana de Prazos e Grupo",
+      "title": "Margem na semana de frequências",
+      "text": "A equipa está alinhada. Como queres fechar este ciclo?",
+      "choices": [
+        {
+          "id": "A",
+          "label": "Noite Cedo e Pausa",
+          "microcopy": "+15 saúde mental · insígnia Mestre do Equilíbrio",
+          "nextNode": "NO_03B",
+          "effects": { "saudeMental": 15, "badge": "Mestre do Equilíbrio" }
+        },
+        {
+          "id": "B",
+          "label": "Esforço extra pela nota",
+          "microcopy": "+1.0 nota · -18 saúde mental · +1 desgaste",
+          "nextNode": "NO_03A",
+          "effects": { "desempenhoAcademico": 1.0, "saudeMental": -18, "desgaste": 1 }
+        }
+      ]
+    },
+    "NO_03A": {
+      "chapter": "Cap. 3 - Reta Final",
+      "title": "Pressão elevada",
+      "text": "Última avaliação à porta com desgaste acumulado.",
+      "choices": [
+        {
+          "id": "A",
+          "label": "Abrandar e pedir orientação",
+          "microcopy": "+0.5 nota · +5 saúde mental",
+          "nextNode": "FINAL_02",
+          "effects": { "desempenhoAcademico": 0.5, "saudeMental": 5 }
+        },
+        {
+          "id": "B",
+          "label": "Forçar até ao fim",
+          "microcopy": "-1.0 nota · -20 saúde mental",
+          "nextNode": "FINAL_03",
+          "effects": { "desempenhoAcademico": -1.0, "saudeMental": -20 }
+        }
+      ]
+    },
+    "NO_03B": {
+      "chapter": "Cap. 3 - Reta Final",
+      "title": "Margem sustentável",
+      "text": "Tarefas organizadas para o fecho do semestre.",
+      "choices": [
+        {
+          "id": "A",
+          "label": "Ritmo sustentável e revisão em grupo",
+          "microcopy": "+1.0 nota · +10 saúde mental",
+          "nextNode": "FINAL_01",
+          "effects": { "desempenhoAcademico": 1.0, "saudeMental": 10 }
+        },
+        {
+          "id": "B",
+          "label": "Sprint final pela nota máxima",
+          "microcopy": "+1.5 nota · -15 saúde mental · +1 desgaste",
+          "nextNode": "FINAL_02",
+          "effects": { "desempenhoAcademico": 1.5, "saudeMental": -15, "desgaste": 1 }
+        }
+      ]
+    },
+    "FINAL_01": { "title": "Equilíbrio Sustentável", "badge": "Mestre do Equilíbrio", "ending": true },
+    "FINAL_02": { "title": "Sucesso com Custo Elevado", "badge": "Foco no Limite", "ending": true },
+    "FINAL_03": { "title": "Burnout / Névoa Mental", "badge": "Alerta de Exaustão", "ending": true }
+  }
+}
